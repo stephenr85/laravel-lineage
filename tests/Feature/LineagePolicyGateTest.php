@@ -5,12 +5,10 @@ use Illuminate\Foundation\Auth\User as AuthUser;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Rushing\Lineage\Models\Lineage;
-use Rushing\PermissionCascade\PermissionCascadeServiceProvider;
 use Rushing\PermissionCascade\Policies\ConfiguredModelPolicy;
 use Rushing\PermissionCascade\Support\PermissionNamer;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\PermissionRegistrar;
-use Spatie\Permission\PermissionServiceProvider;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
@@ -96,7 +94,7 @@ function lineagePolicyRow(): Lineage
 {
     return Lineage::create([
         'produced_type' => 'fixture_artifact',
-        'produced_id' => (string) \Illuminate\Support\Str::uuid(),
+        'produced_id' => (string) Illuminate\Support\Str::uuid(),
         'producer_kind' => 'probe',
         'producer_key' => 'probe',
         'snapshot' => ['probe' => true],
